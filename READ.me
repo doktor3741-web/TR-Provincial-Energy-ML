@@ -1,0 +1,30 @@
+# Provincial Electricity Consumption Forecasting in Turkey
+
+## Overview
+This repository contains the dataset and Python implementation code for the research paper: **"Provincial Electricity Consumption Forecasting in Turkey Using Machine Learning and LLM-Assisted Feature Extraction"** *(Currently under review at PeerJ)*.
+
+This study proposes a comprehensive machine learning framework to forecast monthly electricity consumption across 81 provinces in Turkey (2020–2024). A key novelty of this research is the use of a Large Language Model (LLaMA-3.1-8B-instant) combined with a Grok-based pipeline to extract, standardize, and integrate heterogeneous data sources. Six predictive models (Multiple Linear Regression, Generalized Linear Regression, Random Forest, CatBoost, Artificial Neural Networks, and LSTM) are evaluated using strict Time-Series Cross-Validation and the Diebold-Mariano (DM) test.
+
+## Dataset
+The dataset encompasses demographic, geographic, climatic, and temporal variables. To explicitly prevent data leakage, highly correlated sectoral consumption variables (e.g., public, residential, industrial) were strictly transformed into **lagged features** (e.g., $t-1$ to $t-12$) rather than using contemporaneous values.
+* **Temporal Scope:** 2020 - 2024 (Monthly)
+* **Spatial Scope:** 81 Provinces of Turkey
+* **Feature Space:** 16 variables (aligned at the province-year-month level)
+
+## Repository Structure
+* `data/` : Contains the final preprocessed, LLM-integrated dataset used for model training (`final_dataset.csv`).
+* `notebooks/` : Jupyter notebooks demonstrating the Exploratory Data Analysis (EDA), feature correlation, and visualization generation.
+* `src/` : Python scripts containing the model architectures, Time-Series Cross-Validation protocols, and Diebold-Mariano statistical testing.
+
+## Requirements
+To reproduce the results, you need Python 3.8+ and the following primary libraries:
+* `pandas` & `numpy` (Data manipulation)
+* `scikit-learn` (ML baselines and metrics)
+* `catboost` (Tree-based ensemble modeling)
+* `tensorflow` / `keras` (Deep learning architectures)
+* `matplotlib` & `seaborn` (Data visualization)
+
+## Usage
+1. Clone this repository:
+   ```bash
+   git clone [https://github.com/](https://github.com/)[YOUR-USERNAME]/TR-Provincial-Energy-ML.git
